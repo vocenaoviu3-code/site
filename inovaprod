@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inova Prod - Consultoria Empresarial</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <style>
+        /* Importando uma fonte moderna do Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+        /* --- ESTILOS GERAIS E TEMA MODERNO --- */
+        :root {
+            --cor-primaria: #2c3e50; /* Azul marinho/chumbo do logo */
+            --cor-acento: #00a896;   /* NOVO: Azul-petróleo (teal) vibrante para destaque */
+            --cor-secundaria: #95a5a6; /* Cinza claro do logo */
+            --cor-fundo: #ffffff; 
+            --cor-fundo-secao: #f8f9fa; /* Cinza ainda mais claro para um look clean */
+            --cor-texto: #34495e; 
+            --cor-texto-claro: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            color: var(--cor-primaria);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        /* TIPOGRAFIA DE IMPACTO */
+        h1 { font-size: 3.8em; line-height: 1.2; font-weight: 800; }
+        h2 { font-size: 2.5em; text-align: center; padding-top: 40px; }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- CABEÇALHO E LOGO --- */
+        header {
+            background-color: var(--cor-fundo);
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            height: 50px; 
+            width: auto;
+        }
+
+        header nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        header nav ul li {
+            margin-left: 35px;
+        }
+
+        header nav a {
+            text-decoration: none;
+            color: var(--cor-texto);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        header nav a:hover {
+            color: var(--cor-acento);
+        }
+
+        /* --- SEÇÃO HERO --- */
+        .hero {
+            text-align: center;
+            padding: 200px 20px 140px 20px;
+            background: linear-gradient(180deg, var(--cor-fundo) 80%, var(--cor-fundo-secao) 100%);
+        }
+
+        .hero p {
+            font-size: 1.25em;
+            max-width: 650px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* BOTÃO MODERNIZADO */
+        .cta-button {
+            display: inline-block;
+            background-color: var(--cor-acento);
+            color: var(--cor-texto-claro);
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px; /* Deixa o botão arredondado */
+            font-weight: 700;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 168, 150, 0.3); /* Sombra da cor do botão */
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px); /* Efeito de levantar ao passar o mouse */
+            box-shadow: 0 6px 20px rgba(0, 168, 150, 0.4);
+        }
+
+        /* --- SEÇÕES SOBRE E SERVIÇOS --- */
+        #sobre {
+            background-color: var(--cor-fundo-secao);
+        }
+        #sobre p {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1em;
+        }
+
+        #servicos {
+            background-color: var(--cor-fundo);
+        }
+        
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .servico-item {
+            background-color: var(--cor-fundo);
+            border: 1px solid #e0e0e0;
+            padding: 35px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--cor-acento); /* Detalhe com a cor de destaque */
+        }
+        .servico-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        /* --- RODAPÉ COM NOVOS CONTATOS --- */
+        footer {
+            background-color: var(--cor-primaria);
+            color: var(--cor-texto-claro);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        footer h2 {
+            color: var(--cor-texto-claro);
+        }
+
+        footer p {
+            margin-bottom: 25px;
+            color: var(--cor-secundaria);
+        }
+
+        .social-links {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+        }
+
+        .social-links a {
+            color: var(--cor-texto-claro);
+            text-decoration: none;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--cor-acento);
+        }
+
+        .social-links i {
+            margin-right: 8px;
+            font-size: 1.4em;
+        }
+
+        .email strong {
+            color: var(--cor-texto-claro);
+            font-weight: 600;
+        }
+
+        .copyright {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: var(--cor-secundaria);
+        }
+    </style>
+    </head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#inicio">
+                <img src="file:///C:/Users/SebraeRN/Downloads/WhatsApp%20Image%202025-08-04%20at%2019.04.17.jpeg" alt="Logo Inova Prod" class="logo">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="container">
+                <h1>Otimizando Processos, Maximizando Resultados</h1>
+                <p>Sua parceira estratégica para o crescimento e inovação empresarial.</p>
+                <a href="https://wa.me/558499259283?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações." target="_blank" class="cta-button">Fale com um Especialista</a>
+            </div>
+        </section>
+
+        <section id="sobre">
+            <div class="container">
+                <h2>Sobre a Inova Prod</h2>
+                <p>Somos uma consultoria focada em transformar desafios em oportunidades. Com uma equipe de especialistas, ajudamos sua empresa a otimizar a gestão, inovar nos processos e alcançar novos patamares de sucesso.</p>
+            </div>
+        </section>
+
+        <section id="servicos">
+            <div class="container">
+                <h2>Nossos Serviços</h2>
+                <div class="servicos-grid">
+                    <div class="servico-item">
+                        <h3>Consultoria Estratégica</h3>
+                        <p>Análise de mercado, planejamento estratégico e definição de metas para impulsionar seu negócio.</p>
+                    </div>
+                    <div class="servico-item">
+                        <h3>Otimização de Processos</h3>
+                        <p>Mapeamento e melhoria de fluxos de trabalho para aumentar a eficiência e reduzir custos.</p>
+                    </div>
+                    <div class="servico-item">
+                        <h3>Inovação e Tecnologia</h3>
+                        <p>Implementação de novas tecnologias e cultura de inovação para manter sua empresa à frente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contato">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <p>Pronto para o próximo passo? Fale conosco pelas redes sociais ou envie um email.</p>
+            
+            <div class="social-links">
+                <a href="https://instagram.com/inova_prod_" target="_blank">
+                    <i class="fab fa-instagram"></i> @inova_prod_
+                </a>
+                <a href="https://wa.me/558499259283?text=Olá!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informações." target="_blank">
+                    <i class="fab fa-whatsapp"></i> (84) 99925-9283
+                </a>
+            </div>
+
+            <p class="email">Email: <strong>inovaprod2025@gmail.com</strong></p>
+            
+            <p class="copyright">&copy; 2025 Inova Prod. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
